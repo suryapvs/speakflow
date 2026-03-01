@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpeakFlow — Voice English Conversation (Free with Groq)</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Landing Page -->
+  <div id="landing" class="page active">
+    <nav class="nav">
+      <div class="logo">Speak<span>Flow</span></div>
+      <div class="nav-links">
+        <a href="#" onclick="showPage('app')">Start Speaking</a>
+        <a href="#features">Features</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+        <div class="grid-lines"></div>
+      </div>
+      <div class="hero-content">
+        <div class="badge">🎙️ Speak & Listen — Real Voice Conversation</div>
+        <h1>Speak English<br /><em>Confidently</em></h1>
+        <p class="hero-sub">Practice real conversations with your AI language partner. Get instant feedback, corrections, and grow fluency at your own pace.</p>
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="showPage('app')">Start Free Conversation</button>
+          <button class="btn-ghost" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">See How It Works</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>12+</strong><span>Conversation Topics</span></div>
+          <div class="stat"><strong>5</strong><span>Difficulty Levels</span></div>
+          <div class="stat"><strong>Real-time</strong><span>AI Feedback</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="chat-preview">
+          <div class="chat-preview-msg ai">
+            <div class="avatar-sm">AI</div>
+            <div class="bubble">Hello! What would you like to talk about today? 😊</div>
+          </div>
+          <div class="chat-preview-msg user">
+            <div class="bubble">I want to practice job interview English.</div>
+            <div class="avatar-sm">You</div>
+          </div>
+          <div class="chat-preview-msg ai">
+            <div class="avatar-sm">AI</div>
+            <div class="bubble">Great choice! Let's start. Tell me about yourself and your experience...</div>
+          </div>
+          <div class="typing-indicator">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="features-header">
+        <h2>Everything you need to <em>master</em> English</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🗣️</div>
+          <h3>Natural Conversations</h3>
+          <p>Talk about any topic — travel, work, daily life, culture — with a patient, encouraging AI partner.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📝</div>
+          <h3>Instant Corrections</h3>
+          <p>Get gentle grammar corrections and vocabulary suggestions in real time without interrupting your flow.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Targeted Practice</h3>
+          <p>Choose from 12+ scenarios: job interviews, travel, business meetings, casual chats, and more.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Progress Tracking</h3>
+          <p>See your improvement over time with conversation summaries and skill assessments.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎤</div>
+          <h3>Voice Support</h3>
+          <p>Use your microphone to speak naturally — the app transcribes and responds just like a real conversation.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3>Cultural Context</h3>
+          <p>Learn idioms, slang, and cultural nuances that textbooks miss, from American, British, and global English.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="topics-preview">
+      <h2>Choose Your <em>Topic</em></h2>
+      <div class="topics-scroll">
+        <div class="topic-pill" onclick="startTopic('Job Interview')">💼 Job Interview</div>
+        <div class="topic-pill" onclick="startTopic('Travel & Tourism')">✈️ Travel & Tourism</div>
+        <div class="topic-pill" onclick="startTopic('Small Talk')">☕ Small Talk</div>
+        <div class="topic-pill" onclick="startTopic('Business Meeting')">📊 Business Meeting</div>
+        <div class="topic-pill" onclick="startTopic('Shopping')">🛍️ Shopping</div>
+        <div class="topic-pill" onclick="startTopic('Healthcare')">🏥 Healthcare</div>
+        <div class="topic-pill" onclick="startTopic('Academic English')">🎓 Academic English</div>
+        <div class="topic-pill" onclick="startTopic('Casual Conversation')">🎉 Casual Conversation</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="logo">Speak<span>Flow</span></div>
+      <p>Powered by Groq AI (Free) — Llama 3.3, Mixtral & more · <a href="https://console.groq.com" target="_blank" style="color:var(--accent)">Get your free API key →</a></p>
+    </footer>
+  </div>
+
+  <!-- App Page -->
+  <div id="app" class="page">
+    <div class="app-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-logo" onclick="showPage('landing')">← Speak<span>Flow</span></div>
+
+        <div class="sidebar-section">
+          <label>Topic</label>
+          <select id="topicSelect" onchange="setTopic()">
+            <option value="General Conversation">🗣️ General Conversation</option>
+            <option value="Job Interview">💼 Job Interview</option>
+            <option value="Travel & Tourism">✈️ Travel & Tourism</option>
+            <option value="Small Talk">☕ Small Talk</option>
+            <option value="Business Meeting">📊 Business Meeting</option>
+            <option value="Shopping">🛍️ Shopping</option>
+            <option value="Healthcare">🏥 Healthcare</option>
+            <option value="Academic English">🎓 Academic English</option>
+            <option value="Casual Conversation">🎉 Casual Conversation</option>
+            <option value="Restaurants & Food">🍽️ Restaurants & Food</option>
+            <option value="Technology">💻 Technology</option>
+            <option value="Sports & Fitness">⚽ Sports & Fitness</option>
+          </select>
+        </div>
+
+        <div class="sidebar-section">
+          <label>Difficulty Level</label>
+          <div class="level-buttons">
+            <button class="level-btn" data-level="Beginner" onclick="setLevel(this)">Beginner</button>
+            <button class="level-btn active" data-level="Intermediate" onclick="setLevel(this)">Intermediate</button>
+            <button class="level-btn" data-level="Advanced" onclick="setLevel(this)">Advanced</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <label>AI Persona</label>
+          <select id="personaSelect" onchange="setPersona()">
+            <option value="friendly tutor">👩‍🏫 Friendly Tutor</option>
+            <option value="native speaker friend">🧑‍🤝‍🧑 Native Speaker Friend</option>
+            <option value="professional coach">👔 Professional Coach</option>
+            <option value="travel companion">🌍 Travel Companion</option>
+          </select>
+        </div>
+
+        <div class="sidebar-section">
+          <label>Features</label>
+          <div class="toggle-row">
+            <span>Grammar Corrections</span>
+            <label class="toggle">
+              <input type="checkbox" id="grammarToggle" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <span>Vocabulary Tips</span>
+            <label class="toggle">
+              <input type="checkbox" id="vocabToggle" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <span>Cultural Notes</span>
+            <label class="toggle">
+              <input type="checkbox" id="cultureToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <label>Groq Model</label>
+          <select id="modelSelect">
+            <option value="llama-3.3-70b-versatile">⚡ Llama 3.3 70B (Best)</option>
+            <option value="llama3-8b-8192">🚀 Llama 3 8B (Fastest)</option>
+            <option value="mixtral-8x7b-32768">🧠 Mixtral 8x7B</option>
+            <option value="gemma2-9b-it">💎 Gemma 2 9B</option>
+          </select>
+        </div>
+
+        <div class="sidebar-section">
+          <label>Groq API Key (Free)</label>
+          <input type="password" id="apiKeyInput" placeholder="gsk_..." class="api-input" />
+          <button class="btn-save-key" onclick="saveApiKey()">Save Key</button>
+          <a href="https://console.groq.com" target="_blank" class="get-key-link">🔑 Get free API key →</a>
+          <p class="api-note">Free at console.groq.com · No credit card needed · Stored locally only.</p>
+        </div>
+
+        <button class="btn-new-chat" onclick="newConversation()">+ New Conversation</button>
+      </aside>
+
+      <!-- Chat Area -->
+      <main class="chat-area">
+        <div class="chat-header">
+          <div class="chat-topic-info">
+            <h2 id="currentTopicTitle">General Conversation</h2>
+            <span id="currentLevelBadge" class="level-badge">Intermediate</span>
+          </div>
+          <div class="chat-header-actions">
+            <button class="icon-btn" onclick="downloadSummary()" title="Download Summary">📥</button>
+            <button class="icon-btn" onclick="newConversation()" title="New Chat">🔄</button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages">
+          <div class="welcome-message">
+            <div class="welcome-avatar">🤖</div>
+            <h3>Welcome to SpeakFlow!</h3>
+            <p>I'm your AI English conversation partner. Choose a topic from the sidebar and we'll start practicing together. Type or speak — I'm here to help you improve!</p>
+            <div class="quick-starters">
+              <p>Quick starters:</p>
+              <button class="starter-btn" onclick="sendQuickStarter(this)">Tell me about yourself</button>
+              <button class="starter-btn" onclick="sendQuickStarter(this)">What did you do today?</button>
+              <button class="starter-btn" onclick="sendQuickStarter(this)">Let's do a role play</button>
+              <button class="starter-btn" onclick="sendQuickStarter(this)">Correct my English please</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="corrections-panel" id="correctionsPanel" style="display:none">
+          <div class="corrections-header">
+            <span>💡 Feedback</span>
+            <button onclick="document.getElementById('correctionsPanel').style.display='none'">✕</button>
+          </div>
+          <div id="correctionsContent"></div>
+        </div>
+
+        <!-- Voice Status Bar -->
+        <div class="voice-status-bar" id="voiceStatusBar">
+          <div class="voice-status-icon" id="voiceStatusIcon">🤫</div>
+          <div class="voice-status-text" id="voiceStatusText">Press the mic button to start speaking</div>
+          <div class="voice-waves" id="voiceWaves">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="input-area">
+          <!-- Big voice button -->
+          <div class="voice-controls">
+            <button class="big-mic-btn" id="bigMicBtn" onclick="toggleVoice()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+              <span id="micLabel">Tap to Speak</span>
+            </button>
+
+            <div class="voice-side-controls">
+              <button class="side-btn" id="stopSpeakBtn" onclick="stopAI()" title="Stop AI speaking" style="display:none">
+                ⏹ Stop AI
+              </button>
+              <button class="side-btn" onclick="toggleTTS()" id="ttsToggleBtn" title="Toggle AI voice">
+                🔊 AI Voice: ON
+              </button>
+              <button class="side-btn" onclick="toggleAutoListen()" id="autoListenBtn" title="Auto listen after AI speaks">
+                🔄 Auto-Listen: ON
+              </button>
+            </div>
+          </div>
+
+          <!-- Text fallback -->
+          <div class="text-fallback">
+            <div class="input-wrapper">
+              <textarea id="userInput" placeholder="Or type your message here..." rows="1" onkeydown="handleKeydown(event)" oninput="autoResize(this)"></textarea>
+              <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+            </div>
+            <p class="input-hint">🎤 Speak with the button above · Or type and press <kbd>Enter</kbd></p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
